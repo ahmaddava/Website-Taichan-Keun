@@ -151,51 +151,35 @@
     </div>
 </section>
 
-{{-- About Section --}}
-<section class="py-16 lg:py-24 bg-cream">
+{{-- Lokasi Section --}}
+<section class="py-16 lg:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 items-center">
-            <div class="relative">
-                <div class="w-full h-80 bg-gradient-to-br from-primary/10 to-accent/10 rounded-3xl flex items-center justify-center">
-                    <div class="text-center text-primary flex justify-center items-center flex-col">
-                        <img src="{{ asset('images/logo.png') }}" alt="Taichan Keun" class="w-48 h-auto object-contain drop-shadow-2xl">
-                        <p class="text-3xl font-bold gradient-text mt-4 font-display">TAICHAN KEUN</p>
-                    </div>
-                </div>
-                <div class="absolute -bottom-4 -right-4 checkered-sm w-32 h-32 rounded-2xl -z-10"></div>
-            </div>
+        <div class="text-center mb-12">
+            <span class="text-sm font-semibold text-primary uppercase tracking-wider">Lokasi Kami</span>
+            <h2 class="text-3xl lg:text-4xl font-bold text-dark mt-2 font-display">Kunjungi Cabang Kami 🏠</h2>
+            <p class="text-gray-500 mt-3 max-w-md mx-auto">Tersedia di beberapa titik strategis untuk memudahkan kamu menikmati Taichan Keun</p>
+        </div>
 
-            <div>
-                <span class="text-sm font-semibold text-primary uppercase tracking-wider">Tentang Kami</span>
-                <h2 class="text-3xl lg:text-4xl font-bold text-dark mt-2 mb-6 font-display">Kenapa Taichan Keun?</h2>
-                <div class="space-y-4 text-gray-600 leading-relaxed">
-                    <p>Taichan Keun hadir untuk kamu yang suka sate taichan dengan cita rasa yang berbeda! Kami menggunakan bumbu rahasia yang sudah diracik khusus untuk menghasilkan sate taichan yang juicy, pedas, dan bikin nagih.</p>
-                    <p>Dengan harga yang terjangkau mulai dari <strong class="text-primary">Rp 2.000/tusuk</strong>, kamu bisa menikmati sate taichan berkualitas premium!</p>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4 mt-8">
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <span class="text-2xl">🍖</span>
-                        <h4 class="font-bold text-dark mt-2">Bahan Segar</h4>
-                        <p class="text-sm text-gray-500">Daging ayam fresh setiap hari</p>
+        <div class="grid md:grid-cols-2 gap-8">
+            @foreach($locations as $location)
+            <div class="bg-cream rounded-3xl p-8 border border-cream-dark/50 hover:shadow-xl transition-all duration-300 group">
+                <div class="flex items-start gap-4">
+                    <div class="bg-primary/10 p-4 rounded-2xl group-hover:bg-primary group-hover:text-white transition-colors">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     </div>
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <span class="text-2xl">🌶️</span>
-                        <h4 class="font-bold text-dark mt-2">Sambal Khas</h4>
-                        <p class="text-sm text-gray-500">Racikan sambal rahasia</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <span class="text-2xl">💰</span>
-                        <h4 class="font-bold text-dark mt-2">Harga Terjangkau</h4>
-                        <p class="text-sm text-gray-500">Mulai dari 2K/tusuk</p>
-                    </div>
-                    <div class="bg-white rounded-xl p-4 shadow-sm">
-                        <span class="text-2xl">🚀</span>
-                        <h4 class="font-bold text-dark mt-2">Pesan Online</h4>
-                        <p class="text-sm text-gray-500">Mudah dan cepat</p>
+                    <div class="flex-1">
+                        <h3 class="text-2xl font-bold text-dark mb-2">{{ $location->name }}</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">{{ $location->address }}</p>
+                        @if($location->google_maps_url)
+                        <a href="{{ $location->google_maps_url }}" target="_blank" class="inline-flex items-center gap-2 text-primary font-bold hover:underline">
+                            📍 Lihat di Google Maps
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </a>
+                        @endif
                     </div>
                 </div>
             </div>
+            @endforeach
         </div>
     </div>
 </section>

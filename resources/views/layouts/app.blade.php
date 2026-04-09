@@ -45,6 +45,7 @@
                 <div class="hidden md:flex items-center gap-8">
                     <a href="/" class="text-dark-light hover:text-primary font-medium transition-colors {{ request()->is('/') ? 'text-primary' : '' }}">Beranda</a>
                     <a href="/menu" class="text-dark-light hover:text-primary font-medium transition-colors {{ request()->is('menu') ? 'text-primary' : '' }}">Menu</a>
+                    <a href="/locations" class="text-dark-light hover:text-primary font-medium transition-colors {{ request()->is('locations') ? 'text-primary' : '' }}">Cabang</a>
                     @auth
                         <a href="/orders" class="text-dark-light hover:text-primary font-medium transition-colors {{ request()->is('orders*') ? 'text-primary' : '' }}">Pesanan Saya</a>
                     @endauth
@@ -102,6 +103,7 @@
         <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-cream-dark px-4 py-3 space-y-2">
             <a href="/" class="block py-2 text-dark-light hover:text-primary font-medium">Beranda</a>
             <a href="/menu" class="block py-2 text-dark-light hover:text-primary font-medium">Menu</a>
+            <a href="/locations" class="block py-2 text-dark-light hover:text-primary font-medium">Cabang</a>
             @auth
                 <a href="/orders" class="block py-2 text-dark-light hover:text-primary font-medium">Pesanan Saya</a>
             @endauth
@@ -134,6 +136,7 @@
                     <ul class="space-y-2 text-sm">
                         <li><a href="/" class="text-gray-400 hover:text-white transition-colors">Beranda</a></li>
                         <li><a href="/menu" class="text-gray-400 hover:text-white transition-colors">Menu</a></li>
+                        <li><a href="/locations" class="text-gray-400 hover:text-white transition-colors">Lokasi Cabang</a></li>
                         <li><a href="/register" class="text-gray-400 hover:text-white transition-colors">Daftar</a></li>
                         <li><a href="/login" class="text-gray-400 hover:text-white transition-colors">Masuk</a></li>
                     </ul>

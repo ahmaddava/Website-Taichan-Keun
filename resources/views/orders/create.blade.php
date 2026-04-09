@@ -84,6 +84,17 @@
                         </div>
                         <div class="grid grid-cols-2 gap-4">
                             <div class="col-span-2">
+                                <label class="form-label">Cabang <span class="text-primary">*</span></label>
+                                <select name="location_id" required class="form-input">
+                                    <option value="">Pilih cabang...</option>
+                                    @foreach($locations as $location)
+                                        <option value="{{ $location->id }}" {{ old('location_id') == $location->id ? 'selected' : '' }}>
+                                            {{ $location->name }} ({{ $location->address }})
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-span-2">
                                 <label class="form-label">Alamat / Detail Lokasi <span class="text-gray-400 font-normal">(Jika diantar)</span></label>
                                 <textarea name="customer_address" rows="2" class="form-input">{{ old('customer_address', auth()->user()->address) }}</textarea>
                             </div>

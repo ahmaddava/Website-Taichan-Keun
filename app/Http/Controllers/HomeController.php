@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Menu;
 use App\Models\Category;
+use App\Models\Location;
 
 class HomeController extends Controller
 {
@@ -11,7 +12,8 @@ class HomeController extends Controller
     {
         $menus = Menu::where('is_available', true)->with('category')->take(6)->get();
         $categories = Category::withCount('menus')->get();
-        return view('welcome', compact('menus', 'categories'));
+        $locations = Location::active()->get();
+        return view('welcome', compact('menus', 'categories', 'locations'));
     }
 
     public function menu()
@@ -28,5 +30,11 @@ class HomeController extends Controller
         }
 
         return view('menu', compact('menus', 'categories', 'selectedCategory'));
+    }
+
+    public function locations()
+    {
+        $locations = Location::active()->get();
+        return view('locations', compact('locations'));
     }
 }

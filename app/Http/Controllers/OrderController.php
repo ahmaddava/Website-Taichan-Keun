@@ -30,6 +30,7 @@ class OrderController extends Controller
             'customer_name' => 'required|string|max:255',
             'customer_phone' => 'required|string|max:20',
             'customer_address' => 'nullable|string',
+            'location_id' => 'required|exists:locations,id',
             'table_number' => 'nullable|string|max:10',
             'payment_method' => 'required|string|max:255',
             'notes' => 'nullable|string|max:500',
@@ -40,6 +41,7 @@ class OrderController extends Controller
         $order = DB::transaction(function () use ($validated, $cart, $totalAmount) {
             $order = Order::create([
                 'user_id' => auth()->id(),
+                'location_id' => $validated['location_id'],
                 'order_number' => Order::generateOrderNumber(),
                 'status' => 'pending',
                 'total_amount' => $totalAmount,

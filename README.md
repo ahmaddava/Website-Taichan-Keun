@@ -9,7 +9,7 @@ Website pemesanan sate taichan (full-stack) yang dibuat simpel tapi tetep keliha
 *   **Build Tool**: Vite
 
 ### Fitur Utama
-*   **Menu Dinamis**: Kategorisasi menu sate, mie, dan paket.
+*   **Menu Dinamis**: Kategorisasiy menu sate, mie, dan paket.
 *   **Admin Dashboard**: Kelola menu, kategori, pesanan, sampai laporan harian.
 *   **Setting Kontak**: No. WA dan IG bisa diubah langsung dari panel admin (sudah dinamis).
 *   **Metode Pembayaran**: Support Bank Transfer & E-Wallet dengan instruksi otomatis ke pembeli.

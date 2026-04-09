@@ -128,6 +128,13 @@
                     <h3 class="font-bold text-dark mb-3">Info Pesanan</h3>
                     <div class="space-y-3 text-sm">
                         <div>
+                            <span class="text-gray-500">Cabang</span>
+                            <p class="font-semibold text-dark">{{ $order->location->name ?? 'N/A' }}</p>
+                            @if($order->location)
+                                <p class="text-xs text-gray-400">{{ $order->location->address }}</p>
+                            @endif
+                        </div>
+                        <div>
                             <span class="text-gray-500">No. Pesanan</span>
                             <p class="font-semibold text-dark">{{ $order->order_number }}</p>
                         </div>
